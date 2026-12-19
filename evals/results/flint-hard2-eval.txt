@@ -1,0 +1,21 @@
+
+>>> flint-hard2 :: 06-money-refactor
+    PASS (449s, 6 files, completed)
+
+flint-hard2: 1/1 tasks passed
+  PASS  06-money-refactor  449s  6 files  completed
+Report: evals/results/flint-hard2-06-money-refactor.json
+
+>>> flint-hard2 :: 07-ledger-bugs
+    PASS (154s, 4 files, completed)
+
+flint-hard2: 1/1 tasks passed
+  PASS  07-ledger-bugs  154s  4 files  completed
+Report: evals/results/flint-hard2-07-ledger-bugs.json
+
+>>> flint-hard2 :: 08-notes-export
+    PASS (245s, 5 files, completed)
+
+flint-hard2: 1/1 tasks passed
+  PASS  08-notes-export  245s  5 files  completed
+Report: evals/results/flint-hard2-08-notes-export.json

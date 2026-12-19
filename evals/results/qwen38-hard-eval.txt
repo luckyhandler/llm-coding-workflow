@@ -1,0 +1,35 @@
+
+>>> qwen38-hard :: 01-duration
+    PASS (64s, 1 files, completed)
+
+>>> qwen38-hard :: 02-chunk-bug
+    PASS (36s, 1 files, completed)
+
+>>> qwen38-hard :: 03-semver
+    PASS (81s, 1 files, completed)
+
+>>> qwen38-hard :: 04-pipeline
+    PASS (76s, 2 files, completed)
+
+>>> qwen38-hard :: 05-glob
+    FAIL (1200s, 0 files, stopped at the 20-minute budget)
+
+>>> qwen38-hard :: 06-money-refactor
+    PASS (244s, 6 files, completed)
+
+>>> qwen38-hard :: 07-ledger-bugs
+    PASS (100s, 3 files, completed)
+
+>>> qwen38-hard :: 08-notes-export
+    PASS (90s, 2 files, completed)
+
+qwen38-hard: 7/8 tasks passed
+  PASS  01-duration  64s  1 files  completed
+  PASS  02-chunk-bug  36s  1 files  completed
+  PASS  03-semver  81s  1 files  completed
+  PASS  04-pipeline  76s  2 files  completed
+  FAIL  05-glob  1200s  0 files  stopped at the 20-minute budget  (hidden tests failed)
+  PASS  06-money-refactor  244s  6 files  completed
+  PASS  07-ledger-bugs  100s  3 files  completed
+  PASS  08-notes-export  90s  2 files  completed
+Report: evals/results/qwen38-hard-eval.json
