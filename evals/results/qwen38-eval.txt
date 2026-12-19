@@ -16,4 +16,4 @@ qwen3.8-27b-q6: 4/4 tasks passed
   PASS  02-chunk-bug  70s  1 files  completed
   PASS  03-semver  81s  1 files  completed
   PASS  04-pipeline  49s  2 files  completed
-Report: /Users/ninohandler/Development/llm-coding-workflow/evals/results/qwen38-eval.json
+Report: evals/results/qwen38-eval.json

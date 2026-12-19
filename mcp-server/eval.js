@@ -48,6 +48,11 @@ function parseArgs(argv) {
   return args;
 }
 
+/** Reports are committed, so write paths inside this repository relative to its root. */
+function relativizePaths(text) {
+  return text.replaceAll(REPO_ROOT + path.sep, "");
+}
+
 async function git(repo, ...args) {
   return (await execFileAsync("git", args, { cwd: repo })).stdout;
 }
@@ -182,6 +187,6 @@ for (const r of results) {
 
 if (args.out) {
   fs.mkdirSync(path.dirname(args.out), { recursive: true });
-  fs.writeFileSync(args.out, JSON.stringify({ label, baseUrl: args.baseUrl, passed, total: results.length, results }, null, 2));
-  console.log(`Report: ${args.out}`);
+  fs.writeFileSync(args.out, relativizePaths(JSON.stringify({ label, baseUrl: args.baseUrl, passed, total: results.length, results }, null, 2)));
+  console.log(relativizePaths(`Report: ${args.out}`));
 }
