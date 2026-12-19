@@ -1,8 +1,6 @@
-# Two-Model Coding Workflow — Summary
+# Delegation flow and design
 
-## Overview
-
-Vendor-neutral setup that saves a frontier agent's tokens: Claude Code or Codex plans and reviews, and a local coding agent (OpenCode driving Qwen3.8-27B on llama.cpp) does the implementation inside the repository. Both CLIs use it through one MCP server.
+This setup saves a frontier agent's tokens. Claude Code or Codex plans and reviews, and a local coding agent (OpenCode driving Qwen3.8-27B on llama.cpp) does the implementation inside the repository. Both CLIs use it through one MCP server.
 
 ## Architecture
 
@@ -32,15 +30,15 @@ Vendor-neutral setup that saves a frontier agent's tokens: Claude Code or Codex 
 
 ## How it works
 
-1. **Planning (Claude/Codex):** decide the approach with as little reading as possible and split the work into units a command can verify.
-2. **Delegation:** call `delegate_task` with a short brief, the repository root (`cwd`), and a `check` command.
-3. **Local agent:** the MCP server snapshots git state (`git stash create`, working tree untouched), then runs OpenCode in the repository. The agent navigates with LSP (workspace symbols, find references, go to definition) and grep, edits files, and iterates on the check. A time budget, OpenCode's step limit, and loop detection stop runaway sessions; history-changing git commands are denied.
-4. **Summary:** the server runs the check again and returns the outcome, check result, changed files with line counts, the agent's notes, an undo command, and a `session_id` for follow-ups — typically about 300 tokens.
-5. **Review:** the primary agent spot-checks `git diff` where the risk warrants it, follows up in the same agent session if needed, and runs the broader checks.
+1. Plan (Claude/Codex): decide the approach with as little reading as possible and split the work into units a command can verify.
+2. Delegate: call `delegate_task` with a short brief, the repository root (`cwd`), and a `check` command.
+3. Run the local agent: the MCP server snapshots git state (`git stash create`, working tree untouched), then runs OpenCode in the repository. The agent navigates with LSP (workspace symbols, find references, go to definition) and grep, edits files, and iterates on the check. A time budget, OpenCode's step limit, and loop detection stop runaway sessions. Git commands that change history are denied.
+4. Summarize: the server runs the check again and returns the outcome, check result, changed files with line counts, the agent's notes, an undo command, and a `session_id` for follow-ups. That is typically about 300 tokens.
+5. Review: the primary agent spot-checks `git diff` where the risk warrants it, follows up in the same agent session if needed, and runs the broader checks.
 
-## Key design decisions
+## Design decisions
 
-1. **Return summaries, not code.** Returning code costs the caller the code as input and again as output when writing it; the agent writes files itself.
-2. **Reuse an agent harness.** OpenCode supplies file tools, edit application, LSP integration, and command execution; the MCP server only orchestrates, verifies, and summarizes.
-3. **Thinking off by default.** Iterating on a failing check is usually cheaper than long reasoning; `thinking: true` is available for tricky units.
-4. **Single model, one slot.** Delegations run one at a time against one llama-server slot; prompt caching keeps multi-step agent runs fast.
+1. The server returns summaries, not code. If it returned code, the caller would pay for that code as input and again as output when writing it. The agent writes the files itself.
+2. OpenCode is the agent harness. It supplies file tools, edit application, LSP integration, and command execution, so the MCP server only has to start it, verify the result, and summarize.
+3. Thinking is off by default, because iterating on a failing check is usually cheaper than long reasoning. Use `thinking: true` for tricky units.
+4. Delegations run one at a time against one llama-server slot. Prompt caching keeps multi-step agent runs fast.

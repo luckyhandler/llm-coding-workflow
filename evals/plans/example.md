@@ -3,8 +3,8 @@
 repo: /absolute/path/to/your/repo
 
 Each `## Task:` block becomes one delegate_task run. Metadata lines must come
-before the brief. `protect:` lists files the agent must not change to pass — if
-it edits them (or drops in a new file matching the pattern), the runner restores
+before the brief. `protect:` lists files the agent must not change to pass. If
+it edits them (or adds a new file matching the pattern), the runner restores
 them and re-runs the check before accepting a pass.
 
 ```bash
@@ -20,7 +20,7 @@ retries: 3
 Add per-IP rate limiting to the login endpoint.
 
 - Starting points: `src/auth/login.ts`, existing limiter in `src/util/limiter.ts`.
-- Use the existing limiter; do not add a dependency.
+- Use the existing limiter. Do not add a dependency.
 - Acceptance: the rateLimit test suite passes unchanged.
 
 ## Task: audit-logs
