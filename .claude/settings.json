@@ -13,7 +13,5 @@
       "Write"
     ]
   },
-  "model": {
-    "default": "sonnet"
-  }
+  "model": "opus"
 }
