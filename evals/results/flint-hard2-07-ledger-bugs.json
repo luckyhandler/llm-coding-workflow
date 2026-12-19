@@ -1,0 +1,29 @@
+{
+  "label": "flint-hard2",
+  "baseUrl": "http://127.0.0.1:8090/v1",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "task": "07-ledger-bugs",
+      "passed": true,
+      "visiblePassed": true,
+      "hiddenPassed": true,
+      "hiddenTail": "Ran 14 tests in 0.001s |  | OK",
+      "agentCheckPassed": true,
+      "tampered": false,
+      "outcome": "completed",
+      "elapsedMs": 153789,
+      "changes": 4,
+      "changedFiles": [
+        "ledger/aggregate.py",
+        "ledger/dates.py",
+        "ledger/dedupe.py",
+        "ledger/importer.py"
+      ],
+      "checkTail": "Ran 3 tests in 0.000s |  | OK",
+      "summary": "Local agent completed in 2m34s (20 steps, 25 tool calls: shell×10 read×8 edit×7; 0 tokens of local context).\nCheck `bash evals/tasks/07-ledger-bugs/check.sh`: PASS — OK\nChanged files (vs snapshot 06897358b7):\n  M ledger/aggregate.py  +3 -1\n  M ledger/dates.py  +3 -1\n  M ledger/dedupe.py  +2 -3\n  M ledger/importer.py  +21 -7\nAgent notes:\nAll checks pass (`bash .../check.sh` → OK, 3/3 tests).\n\n## Summary\n\nFixed all six reported bugs by correcting the module each one lived in (no changes to `ledger/report.py` or the tests):\n\n1. **Growing totals on repeat** — `ledger/aggregate.py`: `group_by_month` used a mutable default argument (`totals={}`), so aggregation state leaked across calls. Now defaults to `None` and creates a fresh dict.\n\n2. **Wrong month for late-evening transactions** — `ledger/dates.py`: `to_utc` used `dt.replace(tzinfo=timezone.utc)`, which blindly overwrote any existing offset instead of converting. Now uses `dt.astimezone(timezone.utc)` (naive datetimes are treated as UTC).\n\n3. **Last transaction missing** — `ledger/importer.py`: parsing split on `\"\\n\"` and sliced `lines[1:-1]`, dropping the final row. Now uses the RFC 4180-aware `csv` reader and skips only the header (`rows[1:]`).\n\n4. **Unexpected header / comma crashes** — `ledger/importer.py`: replaced manual splitting with the `csv` module (handles quoting, doubled quotes, CRLF, optional trailing newline) and map header names to column positions instead of requiring exact order, so reordered/extra columns are accepted and missing columns raise `ValueError`.\n\n5. **Account names with commas** — same fix: proper CSV parsing preserves quoted fields like `\"Rent, flat 2\"`.\n\n6. **Duplicate same-amount purchases counted once** — `ledger/dedupe.py`: dedup key was `(day, account, amount_cents)`; now keyed on the transaction `id`, so repeated export …\nUndo (in /private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-4H0ueW/07-ledger-bugs/repo): git restore --source=06897358b771c2b3d257773a541e288214f6ab7b --worktree -- ledger/aggregate.py ledger/dates.py ledger/dedupe.py ledger/importer.py\nFollow up in the same agent session: session_id=ses_e11aafe0bffeo3iHbvoaUNYIEt\nRun log: /var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-4H0ueW/07-ledger-bugs/state/runs/2026-11-18T11-05-10-582Z-61bc4e",
+      "runDir": "/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-4H0ueW/07-ledger-bugs"
+    }
+  ]
+}

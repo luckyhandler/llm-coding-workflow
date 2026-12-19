@@ -114,8 +114,14 @@ Caveats recorded honestly:
 
 - **Capability is not proven.** Both models passed every eval task, so the suite
   demonstrates a speed advantage, not a capability advantage. A stronger claim
-  needs harder or more numerous tasks — tasks `05`–`08` with hidden tests were
-  added for that and have not been run on these models yet.
+  needs harder or more numerous tasks. Tasks `05`–`08`, which have hidden tests,
+  were added for that. On 2026-11-18 Flint and Qwen3.8-27B both scored 7/8 on the
+  full suite. Both failed `05-glob`: Flint's code failed hidden tests on escapes
+  and nested braces, and Qwen ran out its 20-minute budget. Both passed the
+  other three hard tasks, Flint in about half the total time (899s vs 1891s).
+  Tasks 06–08 were then hardened and rerun. Flint passed all three. Qwen passed
+  07 and 08 but ran out its budget on 06. Final score: Flint 7/8, Qwen 6/8; see
+  the README.
 - **`Qwen3-Coder-Next` does not fit.** Its MoE is ~50 GB even at Q4, leaving no
   room for usable context on 64 GB.
 

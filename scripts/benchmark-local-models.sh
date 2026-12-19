@@ -37,6 +37,7 @@ if ! curl --noproxy "*" -s -f "${URL}/models" >/dev/null 2>&1; then
   exit 1
 fi
 
+BENCH_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)" \
 BENCH_URL="${URL}" BENCH_MODEL="${MODEL}" \
 BENCH_PREFILL="${PREFILL_TOKENS}" BENCH_DECODE="${DECODE_TOKENS}" BENCH_RUNS="${RUNS}" \
 python3 - <<'PY'
@@ -76,7 +77,8 @@ def complete(prompt, max_tokens, nonce=""):
 filler = " ".join(f"{random.randrange(10**9):09d}" for _ in range((prefill_tokens * 6) // 10 + 1))
 prefill_prompt = "Summarise the numbers below in one short sentence.\n\n" + filler
 
-print(f"model: {model}")
+# The output is committed under evals/results, so keep local paths repo-relative.
+print(f"model: {model.removeprefix(os.environ['BENCH_ROOT'] + '/')}")
 print(f"{'test':<10} {'runs':>4} {'prompt_tok':>10} {'compl_tok':>9} {'wall_s':>7} {'prefill_tok/s':>13} {'decode_tok/s':>12}")
 
 # Prefill: long prompt, tiny output. Roughly all wall time is prompt processing

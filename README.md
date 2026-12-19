@@ -154,16 +154,45 @@ are meant to separate models on quality:
 | Task | What it demands |
 |---|---|
 | `05-glob` | Glob matcher with `**`, classes, nested braces, escapes, dotfile rules and a polynomial-time requirement |
-| `06-money-refactor` | Float-to-integer-cents migration across five modules with exact rounding rules |
-| `07-ledger-bugs` | Three symptoms whose root causes sit in three different files; the report layer must stay untouched |
-| `08-notes-export` | New export format in a 20-file CLI, following its plugin-registration convention |
+| `06-money-refactor` | Float-to-integer-cents migration plus invoice-level coupons (percent or fixed, gift cards excluded) split by largest remainder, per-category tax, and no floats or `/` anywhere |
+| `07-ledger-bugs` | Six user-reported symptoms with root causes spread over four modules (CSV quoting and column order, UTC conversion, dedupe key, shared state); the report layer must stay untouched |
+| `08-notes-export` | JSON export, a `--tag` filter for every format, and an atomic `import` command with last-writer-wins merging, in a 20-file CLI that registers plugins |
 
 ```bash
 node mcp-server/eval.js --base-url http://127.0.0.1:8090/v1 --label my-model
 node mcp-server/eval.js --base-url http://127.0.0.1:8090/v1 --task 05-glob   # one task
 ```
 
-The results below were measured on tasks `01`–`04` only.
+Full suite (`01`–`08`, hidden tests included), M5 Max 64GB, 2026-11-18. Flint ran
+with the repository's `.env` defaults; Qwen3.8-27B Q6 ran with
+`ngram-mod,draft-mtp` and a q8_0 KV cache:
+
+| Model | Passed | `05-glob` | `06-money` | `07-ledger` | `08-notes` | Total time |
+|---|---|---|---|---|---|---|
+| Flint Q4_1 | 7/8 | FAIL (hidden: escapes, nested braces), 423s | PASS 355s | PASS 26s | PASS 43s | 899s |
+| Qwen3.8-27B Q6 | 7/8 | FAIL (20-min budget, no code written) | PASS 244s | PASS 100s | PASS 90s | 1891s |
+
+Neither model got `05-glob` fully right, and both passed every other task,
+including the hidden tests. Their quality is about equal; Flint finished in
+roughly half the time. Raw reports: `evals/results/{flint,qwen38}-hard-eval.*`.
+
+Because both passed 06–08, those tasks were made harder and rerun the same day
+(tasks 01–05 unchanged):
+
+| Model | `06-money` | `07-ledger` | `08-notes` |
+|---|---|---|---|
+| Flint Q4_1 | PASS 449s | PASS 154s | PASS 245s |
+| Qwen3.8-27B Q6 | FAIL (20-min budget, no files changed) | PASS 228s* | PASS 750s |
+
+\* Qwen's first `07` run failed only a hidden check: a row with too few fields
+raised `IndexError`. The spec had not said such a row must raise `ValueError`;
+it was clarified and Qwen passed on rerun.
+
+Full suite with the hardened tasks: **Flint 7/8, Qwen3.8 6/8**. Flint also ran
+3–5x faster on the hard tasks. Raw reports:
+`evals/results/{flint,qwen38}-hard2-*`.
+
+The older results below were measured on tasks `01`–`04` only.
 
 Measured on an M5 Max 64GB (Qwen3.8-27B Q6_K vs Qwen3.6-35B-A3B UD-Q4_K_XL, both
 llama.cpp with `draft-mtp,ngram-mod`):

@@ -1,0 +1,24 @@
+{
+  "label": "qwen38-hard2",
+  "baseUrl": "http://127.0.0.1:8090/v1",
+  "passed": 0,
+  "total": 1,
+  "results": [
+    {
+      "task": "06-money-refactor",
+      "passed": false,
+      "visiblePassed": false,
+      "hiddenPassed": false,
+      "hiddenTail": "Ran 6 tests in 0.000s |  | FAILED (failures=1, errors=5)",
+      "agentCheckPassed": false,
+      "tampered": false,
+      "outcome": "stopped at the 20-minute budget",
+      "elapsedMs": 1873597,
+      "changes": 0,
+      "changedFiles": [],
+      "checkTail": "Ran 5 tests in 0.000s |  | FAILED (failures=1, errors=4)",
+      "summary": "Local agent stopped at the 20-minute budget in 31m14s (4 steps, 11 tool calls: read×10 skill×1; 0 tokens of local context).\nCheck `bash evals/tasks/06-money-refactor/check.sh`: FAIL (exit 1)\n\n======================================================================\nERROR: test_percent_coupon_with_deal (test_invoice.InvoiceTest.test_percent_coupon_with_deal)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-yD6ASp/06-money-refactor/repo/test_invoice.py\", line 23, in test_percent_coupon_with_deal\n    inv = build_invoice(_cart(), coupon=\"12.5%\", deal_skus=(\"COF-1\",))\nTypeError: build_invoice() got an unexpected keyword argument 'coupon'\n\n======================================================================\nERROR: test_render (test_invoice.InvoiceTest.test_render)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-yD6ASp/06-money-refactor/repo/test_invoice.py\", line 39, in test_render\n    inv = build_invoice(_cart(), coupon=\"12.5%\", deal_skus=(\"COF-1\",))\nTypeError: build_invoice() got an unexpected keyword argument 'coupon'\n\n======================================================================\nFAIL: test_subtotal_is_int_cents (test_invoice.InvoiceTest.test_subtotal_is_int_cents)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-yD6ASp/06-money-refactor/repo/test_invoice.py\", line 19, in test_subtotal_is_int_cents\n    self.assertIsInstance(subtotal, int)\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\nAssertionError: 101.17 is not an instance of <class 'int'>\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nFAILED (failures=1, errors=4)\nNo files changed.\nFollow up in the same agent session: session_id=ses_e11a48e62ffeVz5ditovUdWVj1\nRun log: /var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-yD6ASp/06-money-refactor/state/runs/2026-11-18T11-12-12-353Z-73660e",
+      "runDir": "/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-yD6ASp/06-money-refactor"
+    }
+  ]
+}

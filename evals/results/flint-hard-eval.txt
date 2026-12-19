@@ -1,0 +1,35 @@
+
+>>> flint-hard :: 01-duration
+    PASS (16s, 1 files, completed)
+
+>>> flint-hard :: 02-chunk-bug
+    PASS (8s, 1 files, completed)
+
+>>> flint-hard :: 03-semver
+    PASS (12s, 1 files, completed)
+
+>>> flint-hard :: 04-pipeline
+    PASS (16s, 2 files, completed)
+
+>>> flint-hard :: 05-glob
+    FAIL (423s, 1 files, completed, failed hidden tests)
+
+>>> flint-hard :: 06-money-refactor
+    PASS (355s, 6 files, completed)
+
+>>> flint-hard :: 07-ledger-bugs
+    PASS (26s, 3 files, completed)
+
+>>> flint-hard :: 08-notes-export
+    PASS (43s, 2 files, completed)
+
+flint-hard: 7/8 tasks passed
+  PASS  01-duration  16s  1 files  completed
+  PASS  02-chunk-bug  8s  1 files  completed
+  PASS  03-semver  12s  1 files  completed
+  PASS  04-pipeline  16s  2 files  completed
+  FAIL  05-glob  423s  1 files  completed  (hidden tests failed)
+  PASS  06-money-refactor  355s  6 files  completed
+  PASS  07-ledger-bugs  26s  3 files  completed
+  PASS  08-notes-export  43s  2 files  completed
+Report: evals/results/flint-hard-eval.json

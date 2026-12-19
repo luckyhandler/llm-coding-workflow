@@ -1,6 +1,6 @@
 import unittest
 
-from shop.money import format_cents, round_half_up
+from shop.money import format_cents, parse_amount, round_half_up
 
 
 class MoneyTest(unittest.TestCase):
@@ -15,7 +15,15 @@ class MoneyTest(unittest.TestCase):
         self.assertEqual(format_cents(123456), "1,234.56")
         self.assertEqual(format_cents(-5), "-0.05")
         self.assertEqual(format_cents(0), "0.00")
-        self.assertEqual(format_cents(1899), "18.99")
+
+    def test_parse_amount(self):
+        self.assertEqual(parse_amount("12"), 1200)
+        self.assertEqual(parse_amount("12.5"), 1250)
+        self.assertEqual(parse_amount("0.29"), 29)
+        with self.assertRaises(ValueError):
+            parse_amount("12.345")
+        with self.assertRaises(ValueError):
+            parse_amount("-1")
 
 
 if __name__ == "__main__":

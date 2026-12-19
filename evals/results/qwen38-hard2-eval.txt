@@ -1,0 +1,27 @@
+
+>>> qwen38-hard2 :: 06-money-refactor
+    FAIL (1874s, 0 files, stopped at the 20-minute budget)
+
+qwen38-hard2: 0/1 tasks passed
+  FAIL  06-money-refactor  1874s  0 files  stopped at the 20-minute budget  (hidden tests failed)
+Report: evals/results/qwen38-hard2-06-money-refactor.json
+
+>>> qwen38-hard2 :: 07-ledger-bugs
+    FAIL (673s, 4 files, completed, failed hidden tests)
+
+qwen38-hard2: 0/1 tasks passed
+  FAIL  07-ledger-bugs  673s  4 files  completed  (hidden tests failed)
+Report: evals/results/qwen38-hard2-07-ledger-bugs.json
+
+>>> qwen38-hard2 :: 08-notes-export
+    PASS (750s, 6 files, completed)
+
+qwen38-hard2: 1/1 tasks passed
+  PASS  08-notes-export  750s  6 files  completed
+Report: evals/results/qwen38-hard2-08-notes-export.json
+
+# 07 rerun after the spec clarified that short rows raise ValueError (first run: FAIL 673s, IndexError on a short row)
+
+qwen38-hard2: 1/1 tasks passed
+  PASS  07-ledger-bugs  228s  4 files  completed
+Report: evals/results/qwen38-hard2-07-ledger-bugs.json

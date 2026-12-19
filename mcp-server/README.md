@@ -61,7 +61,7 @@ mcp_servers:
   local-gemma:
     command: /opt/homebrew/bin/node
     args:
-      - /Users/ninohandler/Development/llm-coding-workflow/mcp-server/server.js
+      - /path/to/llm-coding-workflow/mcp-server/server.js
     connect_timeout: 120.0
     enabled: true
 ```
@@ -69,7 +69,7 @@ mcp_servers:
 ## Register with Claude Code
 
 ```bash
-claude mcp add-json -s user local-gemma '{"type":"stdio","command":"node","args":["/Users/ninohandler/Development/llm-coding-workflow/mcp-server/server.js"],"timeout":3600000}'
+claude mcp add-json -s user local-gemma '{"type":"stdio","command":"node","args":["/path/to/llm-coding-workflow/mcp-server/server.js"],"timeout":3600000}'
 ```
 
 `timeout` is in milliseconds (values below 1000 are ignored).
@@ -77,7 +77,7 @@ claude mcp add-json -s user local-gemma '{"type":"stdio","command":"node","args"
 ## Register with Codex CLI
 
 ```bash
-codex mcp add local-gemma -- node /Users/ninohandler/Development/llm-coding-workflow/mcp-server/server.js
+codex mcp add local-gemma -- node /path/to/llm-coding-workflow/mcp-server/server.js
 ```
 
 Then add `tool_timeout_sec = 3600` under `[mcp_servers.local-gemma]` in `~/.codex/config.toml`
