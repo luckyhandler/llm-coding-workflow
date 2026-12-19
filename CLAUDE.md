@@ -1,4 +1,4 @@
-# Multi-Model Coding Workflow Guide
+# Multi-model coding workflow
 
 ## Architecture
 
@@ -15,10 +15,10 @@ Local coding agent — OpenCode + Qwen3.8-27B (set in `.env`) on llama.cpp (via 
 
 ## Protocol
 
-1. **Default Behavior**: Operate normally as an expert coding assistant for conversation, reasoning, code editing, and reviews.
-2. **Explicit Offloading (`/offload` or `/local-implement`)**:
+1. By default, operate normally as an expert coding assistant for conversation, reasoning, code editing, and reviews.
+2. On `/offload` or `/local-implement`:
    - Follow the `local-model-implementation` skill: plan with minimal reading, then call the `delegate_task` MCP tool with a short brief, `cwd` = repository root, and a `check` command.
-   - The local agent edits the repository itself; review its summary and spot-check `git diff` proportionally to risk.
+   - The local agent edits the repository itself. Review its summary and spot-check `git diff` proportionally to risk.
    - Follow up with the returned `session_id`, then run the broader checks.
 
 

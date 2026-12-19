@@ -1,19 +1,19 @@
 ---
 name: feature-plan
-description: Produce an implementation-ready feature plan grounded in the current repository, ticket, architecture, conventions, and nearby code. Use when the user asks to plan a feature or technical change; do not implement unless implementation is also explicitly requested.
+description: Produce an implementation-ready feature plan grounded in the current repository, ticket, architecture, conventions, and nearby code. Use when the user asks to plan a feature or technical change. Do not implement unless implementation is also explicitly requested.
 metadata:
   category: feature-planning
   scope: global
   resolution: fallback
 ---
 
-# Feature Plan
+# Feature plan
 
 Turn a feature request into a concrete plan that another engineer or agent can implement without rediscovering the design.
 
 ## Category resolution
 
-This is the global fallback for the `feature-planning` category. Before applying it, search the active repository's skill directories (`.agents/skills`, `.github/skills`, `.claude/skills`, `.cursor/skills`, `.codex/skills`, `.gemini/skills`, and `.opencode/skills`) for a `SKILL.md` whose metadata has `category: feature-planning` and `scope: project`. If exactly one applies, read it first: `resolution: replace` means follow the project skill instead of the remainder of this skill; `resolution: extend` means apply this baseline followed by the project skill. If equally applicable project skills conflict, ask the user which one governs. If none exists, continue with this global skill.
+This is the global fallback for the `feature-planning` category. Before applying it, search the active repository's skill directories (`.agents/skills`, `.github/skills`, `.claude/skills`, `.cursor/skills`, `.codex/skills`, `.gemini/skills`, and `.opencode/skills`) for a `SKILL.md` whose metadata has `category: feature-planning` and `scope: project`. If exactly one applies, read it first: `resolution: replace` means follow the project skill instead of the remainder of this skill. `resolution: extend` means apply this baseline, then the project skill. If equally applicable project skills conflict, ask the user which one governs. If none exists, continue with this global skill.
 
 ## Discovery
 
@@ -32,7 +32,7 @@ Do not assume a framework, layer model, issue tracker, branching strategy, or te
 - Prefer extending an appropriate existing abstraction over creating a second one, while avoiding forced reuse across unrelated domains.
 - Name concrete files and symbols when the repository provides enough evidence.
 - Identify migrations, compatibility concerns, generated-code steps, configuration changes, and rollout or rollback needs.
-- Specify tests as observable behaviors, boundary cases, failures, and state transitions—not as a coverage target.
+- Specify tests as observable behaviors, boundary cases, failures, and state transitions. Do not state them as a coverage target.
 - Ask only about decisions that materially change the implementation. Group questions into one focused round when possible.
 
 ## Plan audit

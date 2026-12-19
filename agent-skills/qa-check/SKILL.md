@@ -1,19 +1,19 @@
 ---
 name: qa-check
-description: Run and report repository quality checks such as formatting, static analysis, tests, builds, generated-code verification, and relevant integration checks. Use for QA, validation, pre-commit checks, or investigating failing gates; do not change code unless fixes are requested or clearly part of the task.
+description: Run and report repository quality checks such as formatting, static analysis, tests, builds, generated-code verification, and relevant integration checks. Use for QA, validation, pre-commit checks, or investigating failing gates. Do not change code unless fixes are requested or clearly part of the task.
 metadata:
   category: quality-assurance
   scope: global
   resolution: fallback
 ---
 
-# QA Check
+# QA check
 
 Validate the repository using its own documented quality gates.
 
 ## Category resolution
 
-This is the global fallback for the `quality-assurance` category. Before applying it, search the active repository's skill directories (`.agents/skills`, `.github/skills`, `.claude/skills`, `.cursor/skills`, `.codex/skills`, `.gemini/skills`, and `.opencode/skills`) for a `SKILL.md` whose metadata has `category: quality-assurance` and `scope: project`. If exactly one applies, read it first: `resolution: replace` means follow the project skill instead of the remainder of this skill; `resolution: extend` means apply this baseline followed by the project skill. If equally applicable project skills conflict, ask the user which one governs. If none exists, continue with this global skill.
+This is the global fallback for the `quality-assurance` category. Before applying it, search the active repository's skill directories (`.agents/skills`, `.github/skills`, `.claude/skills`, `.cursor/skills`, `.codex/skills`, `.gemini/skills`, and `.opencode/skills`) for a `SKILL.md` whose metadata has `category: quality-assurance` and `scope: project`. If exactly one applies, read it first: `resolution: replace` means follow the project skill instead of the remainder of this skill. `resolution: extend` means apply this baseline, then the project skill. If equally applicable project skills conflict, ask the user which one governs. If none exists, continue with this global skill.
 
 ## Discover the gates
 
@@ -36,10 +36,10 @@ Typical gate categories are formatting, lint or static analysis, unit tests, int
 
 Report each applicable gate as passed, failed, blocked, or not applicable. Include:
 
-- scope checked;
-- fixes made, if authorized;
-- tests changed and why, if any;
-- remaining failures or environmental blockers;
-- checks not run and the reason.
+- scope checked
+- fixes made, if authorized
+- tests changed and why, if any
+- remaining failures or environmental blockers
+- checks not run and the reason
 
 Never claim success from partial output or without confirming successful completion.

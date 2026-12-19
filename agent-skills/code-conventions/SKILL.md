@@ -1,25 +1,25 @@
 ---
 name: code-conventions
-description: Apply or review shared engineering conventions for code changes across repositories, including naming, readability, typing, dependencies, error handling, tests, generated code, and maintainability. Use alongside repository-specific rules; those rules override this general baseline.
+description: Apply or review shared engineering conventions for code changes across repositories, including naming, readability, typing, dependencies, error handling, tests, generated code, and maintainability. Use alongside repository-specific rules. Those rules override this general baseline.
 metadata:
   category: code-conventions
   scope: global
   resolution: fallback
 ---
 
-# Code Conventions
+# Code conventions
 
 Use the repository's own instructions as the source of truth for language-, framework-, and product-specific decisions. Apply this skill as a portable baseline where the repository is silent.
 
 ## Category resolution
 
-This is the global fallback for the `code-conventions` category. Before applying it, search the active repository's skill directories (`.agents/skills`, `.github/skills`, `.claude/skills`, `.cursor/skills`, `.codex/skills`, `.gemini/skills`, and `.opencode/skills`) for a `SKILL.md` whose metadata has `category: code-conventions` and `scope: project`. If exactly one applies, read it first: `resolution: replace` means follow the project skill instead of the remainder of this skill; `resolution: extend` means apply this baseline followed by the project skill. If equally applicable project skills conflict, ask the user which one governs. If none exists, continue with this global skill.
+This is the global fallback for the `code-conventions` category. Before applying it, search the active repository's skill directories (`.agents/skills`, `.github/skills`, `.claude/skills`, `.cursor/skills`, `.codex/skills`, `.gemini/skills`, and `.opencode/skills`) for a `SKILL.md` whose metadata has `category: code-conventions` and `scope: project`. If exactly one applies, read it first: `resolution: replace` means follow the project skill instead of the remainder of this skill. `resolution: extend` means apply this baseline, then the project skill. If equally applicable project skills conflict, ask the user which one governs. If none exists, continue with this global skill.
 
 ## Baseline
 
 - Keep responsibilities cohesive and dependencies explicit.
 - Prefer clear domain names and verb-led operation names over abbreviations or implementation jargon.
-- Use the strongest useful types at boundaries; avoid unstructured maps, strings, and flags when a domain type materially improves correctness.
+- Use the strongest useful types at boundaries. Avoid unstructured maps, strings, and flags when a domain type materially improves correctness.
 - Validate untrusted input at system boundaries and preserve useful error context without leaking secrets.
 - Keep control flow shallow and readable. Extract a unit only when it gains a coherent name or reusable responsibility.
 - Prefer existing project abstractions and libraries over introducing parallel mechanisms.
