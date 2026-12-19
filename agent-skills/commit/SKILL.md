@@ -13,7 +13,7 @@ Create commits that preserve the user's work and the repository's history conven
 
 ## Category resolution
 
-This is the global fallback for the `commit` category. Before applying it, search the active repository's skill directories (`.agents/skills`, `.github/skills`, `.claude/skills`, `.cursor/skills`, `.codex/skills`, `.gemini/skills`, and `.opencode/skills`) for a `SKILL.md` whose metadata has `category: commit` and `scope: project`. If exactly one applies, read it first: `resolution: replace` means follow the project skill instead of the remainder of this skill; `resolution: extend` means apply this baseline followed by the project skill. If equally applicable project skills conflict, ask the user which one governs. If none exists, continue with this global skill.
+This is the global fallback for the `commit` category. Before applying it, search the active repository's skill directories (`.agents/skills`, `.github/skills`, `.claude/skills`, `.cursor/skills`, `.codex/skills`, `.gemini/skills`, and `.opencode/skills`) for a `SKILL.md` whose metadata has `category: commit` and `scope: project`. If exactly one applies, read it first: `resolution: replace` means follow the project skill instead of the remainder of this skill. `resolution: extend` means apply this baseline, then the project skill. If equally applicable project skills conflict, ask the user which one governs. If none exists, continue with this global skill.
 
 ## Workflow
 
@@ -23,7 +23,7 @@ This is the global fallback for the `commit` category. Before applying it, searc
 4. Check for secrets, generated artifacts, vendored dependencies, debug output, and unrelated user changes. Do not stage suspicious files.
 5. Run the smallest relevant quality checks defined by the repository. Do not invent a heavyweight full-suite requirement for a trivial documentation-only change.
 6. Stage explicit paths. Avoid broad staging when unrelated changes exist.
-7. Derive the message from the staged diff and the repository's conventions. Prefer a short imperative subject; add a body only when the reason or migration impact is not apparent.
+7. Derive the message from the staged diff and the repository's conventions. Prefer a short imperative subject. Add a body only when the reason or migration impact is not apparent.
 8. Verify the resulting commit and report its identifier, subject, included scope, and checks run.
 
 ## Safety boundaries
