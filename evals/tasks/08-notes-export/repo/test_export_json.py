@@ -29,6 +29,11 @@ class JsonExportTest(unittest.TestCase):
         data = json.loads(export("--all"))
         self.assertEqual([n["id"] for n in data["notes"]], [1, 2, 3, 4])
 
+    def test_tag_filter(self):
+        data = json.loads(export("--tag", "work"))
+        self.assertEqual([n["id"] for n in data["notes"]], [1])
+        self.assertEqual(data["count"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

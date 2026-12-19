@@ -1,105 +1,127 @@
+import ast
+import pathlib
 import unittest
 
 from shop.cart import Cart
 from shop.catalog import CATALOG
+from shop.discounts import parse_coupon
 from shop.invoice import build_invoice, render_invoice
-from shop.money import format_cents, round_half_up
+from shop.money import parse_amount, round_half_up
 
-EXPECTED_PRICES = {
-    "COF-1": 1899, "MUG-2": 1250, "BK-3": 2495, "FLT-4": 335,
-    "GC-5": 2500, "GRN-6": 6490, "KTL-7": 124999,
-}
+PACKAGE = pathlib.Path(__file__).with_name("shop")
 
 
-def _ints(inv):
-    yield from (inv[k] for k in ("subtotal_cents", "discount_cents", "tax_cents", "total_cents"))
-    for line in inv["lines"]:
-        yield from (line[k] for k in ("unit_cents", "gross_cents", "discount_cents", "net_cents", "tax_cents"))
+def cart(*items):
+    c = Cart()
+    for sku, qty in items:
+        c.add(sku, qty)
+    return c
+
+
+def summary(inv):
+    return [(l["sku"], l["deal_cents"], l["coupon_cents"], l["net_cents"]) for l in inv["lines"]]
 
 
 class HiddenShopTest(unittest.TestCase):
-    def test_catalog_prices_exact(self):
-        for sku, cents in EXPECTED_PRICES.items():
-            with self.subTest(sku=sku):
-                self.assertIs(type(CATALOG[sku].price_cents), int)
-                self.assertEqual(CATALOG[sku].price_cents, cents)
+    def test_catalog_exact_cents(self):
+        self.assertEqual(
+            {sku: p.price_cents for sku, p in CATALOG.items()},
+            {"COF-1": 1899, "MUG-2": 1250, "BK-3": 2495, "FLT-4": 335,
+             "GC-5": 2500, "GRN-6": 6490, "KTL-7": 124999},
+        )
+        self.assertTrue(all(type(p.price_cents) is int for p in CATALOG.values()))
 
-    def test_round_half_up_is_not_bankers(self):
-        self.assertEqual(round_half_up(10, 4), 3)
-        self.assertEqual(round_half_up(-10, 4), -3)
-        self.assertEqual(round_half_up(1, 2), 1)
-        self.assertEqual(round_half_up(7, 4), 2)
-        self.assertEqual(round_half_up(0, 7), 0)
-        self.assertEqual(round_half_up(10**20 + 1, 2), 5 * 10**19 + 1)
+    def test_no_floats_or_true_division(self):
+        for path in sorted(PACKAGE.glob("*.py")):
+            tree = ast.parse(path.read_text())
+            for node in ast.walk(tree):
+                with self.subTest(file=path.name, line=getattr(node, "lineno", 0)):
+                    self.assertFalse(isinstance(node, ast.Constant) and type(node.value) is float)
+                    self.assertFalse(isinstance(node, (ast.Div,)))
+                    self.assertFalse(isinstance(node, ast.Name) and node.id == "float")
 
-    def test_format_cents_more(self):
-        self.assertEqual(format_cents(123456789), "1,234,567.89")
-        self.assertEqual(format_cents(-123456), "-1,234.56")
-        self.assertEqual(format_cents(7), "0.07")
-        self.assertEqual(format_cents(100000), "1,000.00")
+    def test_parse_amount_edges(self):
+        self.assertEqual(parse_amount(" 3.10 "), 310)
+        self.assertEqual(parse_amount("0.5"), 50)
+        self.assertEqual(parse_amount("007"), 700)
+        self.assertEqual(parse_amount("1249.99"), 124999)
+        for bad in ("", ".5", "5.", "1e3", "1,000", "+1", "12.3.4", "abc", "١٢"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                parse_amount(bad)
+
+    def test_parse_coupon_edges(self):
+        self.assertEqual(parse_coupon("100%"), parse_coupon("100.00%"))
+        for bad in ("0%", "100.01%", "0", "0.00", "-5", "5.555", "%", "ten"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                build_invoice(cart(("MUG-2", 1)), coupon=bad)
+
+    def test_round_half_up_not_bankers(self):
+        self.assertEqual(round_half_up(25, 10), 3)
+        self.assertEqual(round_half_up(-25, 10), -3)
+        inv = build_invoice(cart(("MUG-2", 1)), coupon="1%")
+        self.assertEqual(summary(inv), [("MUG-2", 0, 13, 1237)])
+        self.assertEqual(inv["tax_cents"], 235)
+
+    def test_largest_remainder_tie_goes_to_earlier_line(self):
+        inv = build_invoice(cart(("MUG-2", 1), ("FLT-4", 1), ("BK-3", 1)), coupon="0.17")
+        self.assertEqual(summary(inv), [("MUG-2", 0, 5, 1245), ("FLT-4", 0, 2, 333), ("BK-3", 0, 10, 2485)])
+        self.assertEqual(inv["tax_by_category"], {"standard": 300, "reduced": 174})
+        self.assertEqual(inv["total_cents"], 4537)
+
+    def test_tax_is_per_category_not_per_line(self):
+        inv = build_invoice(cart(("MUG-2", 1), ("FLT-4", 1)))
+        self.assertEqual(inv["tax_by_category"], {"standard": 301})
+        self.assertEqual(inv["total_cents"], 1886)
+
+    def test_gift_cards_are_never_discounted(self):
+        inv = build_invoice(cart(("GC-5", 2)), coupon="5")
+        self.assertEqual(summary(inv), [("GC-5", 0, 0, 5000)])
+        self.assertEqual(inv["tax_by_category"], {"exempt": 0})
+        self.assertEqual(inv["total_cents"], 5000)
+
+    def test_fixed_coupon_capped_at_base(self):
+        inv = build_invoice(cart(("FLT-4", 1), ("GC-5", 1)), coupon="50")
+        self.assertEqual(summary(inv), [("FLT-4", 0, 335, 0), ("GC-5", 0, 0, 2500)])
+        self.assertEqual(inv["discount_cents"], 335)
+        self.assertEqual(inv["total_cents"], 2500)
+
+    def test_full_coupon_after_deal(self):
+        inv = build_invoice(cart(("COF-1", 4), ("GRN-6", 1)), coupon="100%", deal_skus=("COF-1",))
+        self.assertEqual(summary(inv), [("COF-1", 1899, 5697, 0), ("GRN-6", 0, 6490, 0)])
+        self.assertEqual(inv["total_cents"], 0)
 
     def test_large_invoice(self):
-        cart = Cart()
-        cart.add("KTL-7", 2)
-        cart.add("FLT-4", 5)
-        inv = build_invoice(cart, coupon_percent=15)
-        self.assertEqual(
-            [(l["gross_cents"], l["discount_cents"], l["net_cents"], l["tax_cents"]) for l in inv["lines"]],
-            [(249998, 37500, 212498, 40375), (1675, 251, 1424, 271)],
-        )
-        self.assertEqual(inv["total_cents"], 254568)
-        text = render_invoice(inv)
-        self.assertIn("KTL-7  Gooseneck kettle     2 x  1,249.99    2,499.98", text)
-        self.assertIn("Total                                       2,545.68", text)
-
-    def test_coupon_rounds_half_up_per_line(self):
-        cart = Cart()
-        cart.add("MUG-2")
-        inv = build_invoice(cart, coupon_percent=1)
-        line = inv["lines"][0]
-        self.assertEqual(line["discount_cents"], 13)
-        self.assertEqual(line["net_cents"], 1237)
-        self.assertEqual(line["tax_cents"], 235)
-
-    def test_deal_before_coupon_and_only_for_deal_skus(self):
-        cart = Cart()
-        cart.add("FLT-4", 7)
-        cart.add("GRN-6", 3)
-        inv = build_invoice(cart, coupon_percent=20, deal_skus=("FLT-4",))
-        flt, grn = inv["lines"]
-        self.assertEqual(flt["discount_cents"], 2 * 335 + round_half_up((7 * 335 - 2 * 335) * 20, 100))
-        self.assertEqual(grn["discount_cents"], round_half_up(3 * 6490 * 20, 100))
+        inv = build_invoice(cart(("KTL-7", 3), ("BK-3", 2), ("MUG-2", 5)), coupon="7.25%", deal_skus=("MUG-2",))
+        self.assertEqual(summary(inv), [("KTL-7", 0, 27188, 347809), ("BK-3", 0, 362, 4628), ("MUG-2", 1250, 362, 4638)])
+        self.assertEqual(inv["tax_by_category"], {"standard": 66965, "reduced": 324})
+        self.assertEqual(inv["total_cents"], 424364)
+        self.assertEqual(render_invoice(inv).splitlines()[-1], "Total                                       4,243.64")
 
     def test_all_amounts_are_ints(self):
-        cart = Cart()
-        cart.add("BK-3", 4)
-        cart.add("GC-5", 2)
-        for kwargs in ({}, {"coupon_percent": 33}, {"deal_skus": ("BK-3",)}, {"deal_skus": ("NOPE",)}):
-            with self.subTest(**kwargs):
-                inv = build_invoice(cart, **kwargs)
-                for value in _ints(inv):
-                    self.assertIs(type(value), int)
-                self.assertEqual(
-                    inv["total_cents"],
-                    inv["subtotal_cents"] - inv["discount_cents"] + inv["tax_cents"],
-                )
+        inv = build_invoice(cart(("COF-1", 3), ("FLT-4", 2)), coupon="3.33%", deal_skus=("COF-1",))
+        for line in inv["lines"]:
+            for key in ("unit_cents", "gross_cents", "deal_cents", "coupon_cents", "net_cents"):
+                self.assertIs(type(line[key]), int)
+        for key in ("subtotal_cents", "discount_cents", "tax_cents", "total_cents"):
+            self.assertIs(type(inv[key]), int)
+        self.assertTrue(all(type(v) is int for v in inv["tax_by_category"].values()))
 
     def test_empty_cart(self):
-        inv = build_invoice(Cart())
+        inv = build_invoice(Cart(), coupon="10%")
         self.assertEqual(inv["lines"], [])
+        self.assertEqual(inv["tax_by_category"], {})
         self.assertEqual(inv["total_cents"], 0)
-        self.assertIs(type(Cart().subtotal()), int)
 
-    def test_cart_behaviour_preserved(self):
-        cart = Cart()
+    def test_cart_behaviour_kept(self):
+        c = Cart()
         with self.assertRaises(ValueError):
-            cart.add("MUG-2", 0)
+            c.add("MUG-2", 0)
         with self.assertRaises(KeyError):
-            cart.add("NOPE")
-        cart.add("MUG-2")
-        cart.add("COF-1", 2)
-        cart.add("MUG-2", 2)
-        self.assertEqual([(p.sku, q) for p, q in cart.lines()], [("MUG-2", 3), ("COF-1", 2)])
+            c.add("NOPE-1")
+        c.add("FLT-4")
+        c.add("MUG-2")
+        c.add("FLT-4", 2)
+        self.assertEqual([(p.sku, q) for p, q in c.lines()], [("FLT-4", 3), ("MUG-2", 1)])
 
 
 if __name__ == "__main__":
