@@ -1,0 +1,156 @@
+{
+  "label": "inkling2-low",
+  "baseUrl": "http://127.0.0.1:8095/v1",
+  "passed": 6,
+  "total": 8,
+  "results": [
+    {
+      "task": "01-duration",
+      "passed": true,
+      "visiblePassed": true,
+      "hiddenPassed": null,
+      "hiddenTail": null,
+      "agentCheckPassed": true,
+      "tampered": false,
+      "outcome": "completed",
+      "elapsedMs": 141074,
+      "changes": 1,
+      "changedFiles": [
+        "duration.py"
+      ],
+      "checkTail": "Ran 4 tests in 0.000s |  | OK",
+      "summary": "Local agent completed in 2m21s (3 steps, 2 tool calls: shell×2; 0 tokens of local context).\nCheck `bash evals/tasks/01-duration/check.sh`: PASS — OK\nChanged files (vs snapshot 11ab0cff09):\n  M duration.py  +23 -1\nAgent notes:\nDone. `duration.py` now parses `<number><unit>` groups via a regex loop, summing seconds (w/d/h/m/s). Empty string returns 0; anything unmatched (unknown unit, missing digits/unit, negative) raises `ValueError`. Check script passes (4 tests OK).\nUndo (in /private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/01-duration/repo): git restore --source=11ab0cff095b5c554e6bc47985ecd7e110890a01 --worktree -- duration.py\nFollow up in the same agent session: session_id=ses_d6f58b87effeTQNKcsllzMP0l2\nRun log: /var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/01-duration/state/runs/2026-12-19T23-33-31-314Z-9b2609",
+      "runDir": "/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/01-duration"
+    },
+    {
+      "task": "02-chunk-bug",
+      "passed": true,
+      "visiblePassed": true,
+      "hiddenPassed": null,
+      "hiddenTail": null,
+      "agentCheckPassed": true,
+      "tampered": false,
+      "outcome": "completed",
+      "elapsedMs": 47612,
+      "changes": 1,
+      "changedFiles": [
+        "chunker.py"
+      ],
+      "checkTail": "Ran 6 tests in 0.000s |  | OK",
+      "summary": "Local agent completed in 48s (3 steps, 2 tool calls: shell×2; 0 tokens of local context).\nCheck `bash evals/tasks/02-chunk-bug/check.sh`: PASS — OK\nChanged files (vs snapshot 5d5fcecc8c):\n  M chunker.py  +1 -1\nAgent notes:\nFixed `chunker.py`: range was `0 .. len(items)-size+1`, dropping the final partial group. Changed to `range(0, len(items), size)`. 6 tests pass.\nUndo (in /private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/02-chunk-bug/repo): git restore --source=5d5fcecc8c2f4368e70cd59c27ff7bd3802455c8 --worktree -- chunker.py\nFollow up in the same agent session: session_id=ses_d6f5690e9ffe90rzZUbubctcZs\nRun log: /var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/02-chunk-bug/state/runs/2026-12-19T23-35-52-578Z-be9c60",
+      "runDir": "/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/02-chunk-bug"
+    },
+    {
+      "task": "03-semver",
+      "passed": true,
+      "visiblePassed": true,
+      "hiddenPassed": null,
+      "hiddenTail": null,
+      "agentCheckPassed": true,
+      "tampered": false,
+      "outcome": "completed",
+      "elapsedMs": 177081,
+      "changes": 1,
+      "changedFiles": [
+        "semver.py"
+      ],
+      "checkTail": "Ran 9 tests in 0.000s |  | OK",
+      "summary": "Local agent completed in 2m57s (3 steps, 2 tool calls: shell×2; 0 tokens of local context).\nCheck `bash evals/tasks/03-semver/check.sh`: PASS — OK\nChanged files (vs snapshot 64bbbc7c63):\n  M semver.py  +49 -2\nAgent notes:\nDone. `semver.py` now implements both functions with a strict regex parser and SemVer precedence comparison; all 9 tests pass.\n\nAssumptions: build metadata is only validated as `[0-9A-Za-z-.]+` and otherwise ignored; numeric prerelease identifiers are stored as ints per the spec.\nUndo (in /private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/03-semver/repo): git restore --source=64bbbc7c63a95007cb51aaaf5ac3746630f4a5e6 --worktree -- semver.py\nFollow up in the same agent session: session_id=ses_d6f55d640ffeIpuBLqrJBd4S4E\nRun log: /var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/03-semver/state/runs/2026-12-19T23-36-40-333Z-5d0410",
+      "runDir": "/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/03-semver"
+    },
+    {
+      "task": "04-pipeline",
+      "passed": true,
+      "visiblePassed": true,
+      "hiddenPassed": null,
+      "hiddenTail": null,
+      "agentCheckPassed": true,
+      "tampered": false,
+      "outcome": "completed",
+      "elapsedMs": 94506,
+      "changes": 2,
+      "changedFiles": [
+        "retry.py",
+        "worker.py"
+      ],
+      "checkTail": "Ran 8 tests in 0.000s |  | OK",
+      "summary": "Local agent completed in 1m34s (4 steps, 3 tool calls: shell×3; 0 tokens of local context).\nCheck `bash evals/tasks/04-pipeline/check.sh`: PASS — OK\nChanged files (vs snapshot 6e1e0cbbd8):\n  M retry.py  +9 -1\n  M worker.py  +12 -1\nAgent notes:\nDone. Implemented `retry.py` and `worker.py`; all 8 tests pass.\n\n- `with_retry`: validates attempts >= 1, retries up to attempts, returns first success, re-raises last exception.\n- `run_pending`: drains queue via `pop()`, wraps each task in `with_retry`, collects successful return values in order and failing task names in failures; failures don't stop remaining tasks.\nUndo (in /private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/04-pipeline/repo): git restore --source=6e1e0cbbd88718a57e12bcd0fa1be9f31e00e08a --worktree -- retry.py worker.py\nFollow up in the same agent session: session_id=ses_d6f532069ffell3anC6kY4NGu5\nRun log: /var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/04-pipeline/state/runs/2026-12-19T23-39-37-727Z-73c905",
+      "runDir": "/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/04-pipeline"
+    },
+    {
+      "task": "05-glob",
+      "passed": false,
+      "visiblePassed": false,
+      "hiddenPassed": false,
+      "hiddenTail": "Ran 23 tests in 0.004s |  | FAILED (errors=26)",
+      "agentCheckPassed": false,
+      "tampered": false,
+      "outcome": "stopped at the 20-minute budget",
+      "elapsedMs": 1200300,
+      "changes": 0,
+      "changedFiles": [],
+      "checkTail": "Ran 9 tests in 0.001s |  | FAILED (errors=9)",
+      "summary": "Local agent stopped at the 20-minute budget in 20m00s (2 steps, 1 tool calls: shell×1; 0 tokens of local context).\nCheck `bash evals/tasks/05-glob/check.sh`: FAIL (exit 1)\n  File \"/private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/05-glob/repo/globmatch.py\", line 3, in glob_match\n    raise NotImplementedError\nNotImplementedError\n\n======================================================================\nERROR: test_question_mark (test_globmatch.GlobMatchTest.test_question_mark)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/05-glob/repo/test_globmatch.py\", line 12, in test_question_mark\n    self.assertTrue(glob_match(\"file?.txt\", \"file1.txt\"))\n                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/05-glob/repo/globmatch.py\", line 3, in glob_match\n    raise NotImplementedError\nNotImplementedError\n\n======================================================================\nERROR: test_star_stays_in_segment (test_globmatch.GlobMatchTest.test_star_stays_in_segment)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/05-glob/repo/test_globmatch.py\", line 17, in test_star_stays_in_segment\n    self.assertTrue(glob_match(\"*.py\", \"main.py\"))\n                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/05-glob/repo/globmatch.py\", line 3, in glob_match\n    raise NotImplementedError\nNotImplementedError\n\n----------------------------------------------------------------------\nRan 9 tests in 0.001s\n\nFAILED (errors=9)\nNo files changed.\nFollow up in the same agent session: session_id=ses_d6f51af5dffed3l3Tfa15JpWWn\nRun log: /var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/05-glob/state/runs/2026-12-19T23-41-12-452Z-f2e452",
+      "runDir": "/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/05-glob"
+    },
+    {
+      "task": "06-money-refactor",
+      "passed": false,
+      "visiblePassed": false,
+      "hiddenPassed": false,
+      "hiddenTail": "Ran 6 tests in 0.000s |  | FAILED (failures=1, errors=5)",
+      "agentCheckPassed": false,
+      "tampered": false,
+      "outcome": "stopped at the 20-minute budget",
+      "elapsedMs": 1200380,
+      "changes": 0,
+      "changedFiles": [],
+      "checkTail": "Ran 5 tests in 0.001s |  | FAILED (failures=1, errors=4)",
+      "summary": "Local agent stopped at the 20-minute budget in 20m00s (3 steps, 2 tool calls: shell×2; 0 tokens of local context).\nCheck `bash evals/tasks/06-money-refactor/check.sh`: FAIL (exit 1)\n\n======================================================================\nERROR: test_percent_coupon_with_deal (test_invoice.InvoiceTest.test_percent_coupon_with_deal)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/06-money-refactor/repo/test_invoice.py\", line 23, in test_percent_coupon_with_deal\n    inv = build_invoice(_cart(), coupon=\"12.5%\", deal_skus=(\"COF-1\",))\nTypeError: build_invoice() got an unexpected keyword argument 'coupon'\n\n======================================================================\nERROR: test_render (test_invoice.InvoiceTest.test_render)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/06-money-refactor/repo/test_invoice.py\", line 39, in test_render\n    inv = build_invoice(_cart(), coupon=\"12.5%\", deal_skus=(\"COF-1\",))\nTypeError: build_invoice() got an unexpected keyword argument 'coupon'\n\n======================================================================\nFAIL: test_subtotal_is_int_cents (test_invoice.InvoiceTest.test_subtotal_is_int_cents)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/06-money-refactor/repo/test_invoice.py\", line 19, in test_subtotal_is_int_cents\n    self.assertIsInstance(subtotal, int)\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\nAssertionError: 101.17 is not an instance of <class 'int'>\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nFAILED (failures=1, errors=4)\nNo files changed.\nFollow up in the same agent session: session_id=ses_d6f3f5d1dffeWWptSVClwjADR2\nRun log: /var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/06-money-refactor/state/runs/2026-12-20T00-01-13-053Z-2c1a93",
+      "runDir": "/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/06-money-refactor"
+    },
+    {
+      "task": "07-ledger-bugs",
+      "passed": true,
+      "visiblePassed": true,
+      "hiddenPassed": true,
+      "hiddenTail": "Ran 14 tests in 0.000s |  | OK",
+      "agentCheckPassed": true,
+      "tampered": false,
+      "outcome": "completed",
+      "elapsedMs": 226755,
+      "changes": 4,
+      "changedFiles": [
+        "ledger/aggregate.py",
+        "ledger/dates.py",
+        "ledger/dedupe.py",
+        "ledger/importer.py"
+      ],
+      "checkTail": "Ran 3 tests in 0.000s |  | OK",
+      "summary": "Local agent completed in 3m47s (4 steps, 3 tool calls: shell×3; 0 tokens of local context).\nCheck `bash evals/tasks/07-ledger-bugs/check.sh`: PASS — OK\nChanged files (vs snapshot 02fef17ff4):\n  M ledger/aggregate.py  +3 -1\n  M ledger/dates.py  +8 -2\n  M ledger/dedupe.py  +2 -3\n  M ledger/importer.py  +19 -8\nAgent notes:\nFixed 4 bugs; all 3 tests pass.\n\n- `ledger/dates.py`: `to_utc` now converts aware datetimes via `astimezone(timezone.utc)` instead of just re-tagging; `parse_timestamp` handles `Z` suffix.\n- `ledger/dedupe.py`: dedupe key is now `entry.id` (was day/account/amount).\n- `ledger/aggregate.py`: `group_by_month` no longer uses a mutable default `{}`.\n- `ledger/importer.py`: CSV parsing via `csv` module (handles quotes/embedded commas/CRLF/optional trailing newline); header column order honored; missing columns raise `ValueError`; row length mismatch raises `ValueError`; extra columns ignored.\n\nNote: account field is stripped of surrounding whitespace (treated as part of header/line formatting). Tests unchanged.\nUndo (in /private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/07-ledger-bugs/repo): git restore --source=02fef17ff4546c62e526f63dc9b4cdc591840970 --worktree -- ledger/aggregate.py ledger/dates.py ledger/dedupe.py ledger/importer.py\nFollow up in the same agent session: session_id=ses_d6f2d0b47ffeWFL3aSeNd0nNBX\nRun log: /var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/07-ledger-bugs/state/runs/2026-12-20T00-21-13-712Z-2088b8",
+      "runDir": "/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/07-ledger-bugs"
+    },
+    {
+      "task": "08-notes-export",
+      "passed": true,
+      "visiblePassed": true,
+      "hiddenPassed": true,
+      "hiddenTail": "Ran 23 tests in 0.025s |  | OK",
+      "agentCheckPassed": true,
+      "tampered": false,
+      "outcome": "completed",
+      "elapsedMs": 721071,
+      "changes": 5,
+      "changedFiles": [
+        "notes/commands/__init__.py",
+        "notes/commands/export.py",
+        "notes/exporters/__init__.py",
+        "notes/commands/import_cmd.py",
+        "notes/exporters/json_export.py"
+      ],
+      "checkTail": "Ran 12 tests in 0.009s |  | OK",
+      "summary": "Local agent completed in 12m01s (11 steps, 10 tool calls: shell×10; 0 tokens of local context).\nCheck `bash evals/tasks/08-notes-export/check.sh`: PASS — OK\nChanged files (vs snapshot 10b8e6844e):\n  M notes/commands/__init__.py  +1 -1\n  M notes/commands/export.py  +7 -0\n  M notes/exporters/__init__.py  +1 -1\n  A notes/commands/import_cmd.py  +122 -0\n  A notes/exporters/json_export.py  +25 -0\nAgent notes:\nDone. All 12 tests pass.\n\n- `notes/exporters/json_export.py`: new `json` exporter — pretty-printed (2-space, `ensure_ascii=False`, trailing newline), keys in specified order, tags sorted, `updated: null` when absent.\n- `notes/commands/export.py`: added repeatable `--tag` (normalized via `parse_tags`, note must have all tags, case-insensitive) applied before formatting, for every format.\n- `notes/commands/import_cmd.py`: new `import` command — validates the whole file first (version 1, count match, exactly 7 fields with correct types, positive-int unique ids, parseable timestamps), then merges: add missing ids (appended in file order), replace only when last change is strictly later, otherwise keep stored note. Prints `imported: <a> added, <u> updated, <n> unchanged` (0) or `import failed: <reason>` (2, store untouched).\n- Registered both in the package `__init__` files; `notes/cli.py` untouched.\n\nAssumption: `updated` comparisons use last change = `updated` else `created`, as specified; imported notes keep their stored `archived` flag and replacements keep the stored note's position.\nUndo (in /private/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/08-notes-export/repo): git restore --source=10b8e6844e715eb7fbfbf281fb8d96004627ed8c --worktree -- notes/commands/__init__.py notes/commands/export.py notes/exporters/__init__.py && rm notes/commands/import_cmd.py notes/exporters/json_export.py\nFollow up in the same agent session: session_id=ses_d6f2994f6ffeB3kffGAe9RfdEl\nRun log: /var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/08-notes-export/state/runs/2026-12-20T00-25-00-714Z-3ada2a",
+      "runDir": "/var/folders/bk/n9zjzzmj5m76mx4lx4gjmp8w0000gn/T/local-eval-lqb46s/08-notes-export"
+    }
+  ]
+}

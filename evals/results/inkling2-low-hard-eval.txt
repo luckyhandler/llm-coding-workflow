@@ -1,0 +1,35 @@
+
+>>> inkling2-low :: 01-duration
+    PASS (141s, 1 files, completed)
+
+>>> inkling2-low :: 02-chunk-bug
+    PASS (48s, 1 files, completed)
+
+>>> inkling2-low :: 03-semver
+    PASS (177s, 1 files, completed)
+
+>>> inkling2-low :: 04-pipeline
+    PASS (95s, 2 files, completed)
+
+>>> inkling2-low :: 05-glob
+    FAIL (1200s, 0 files, stopped at the 20-minute budget)
+
+>>> inkling2-low :: 06-money-refactor
+    FAIL (1200s, 0 files, stopped at the 20-minute budget)
+
+>>> inkling2-low :: 07-ledger-bugs
+    PASS (227s, 4 files, completed)
+
+>>> inkling2-low :: 08-notes-export
+    PASS (721s, 5 files, completed)
+
+inkling2-low: 6/8 tasks passed
+  PASS  01-duration  141s  1 files  completed
+  PASS  02-chunk-bug  48s  1 files  completed
+  PASS  03-semver  177s  1 files  completed
+  PASS  04-pipeline  95s  2 files  completed
+  FAIL  05-glob  1200s  0 files  stopped at the 20-minute budget  (hidden tests failed)
+  FAIL  06-money-refactor  1200s  0 files  stopped at the 20-minute budget  (hidden tests failed)
+  PASS  07-ledger-bugs  227s  4 files  completed
+  PASS  08-notes-export  721s  5 files  completed
+Report: evals/results/inkling2-low-hard-eval.json

@@ -1,0 +1,35 @@
+
+>>> muse15-low :: 01-duration
+    PASS (39s, 1 files, completed)
+
+>>> muse15-low :: 02-chunk-bug
+    PASS (42s, 1 files, completed)
+
+>>> muse15-low :: 03-semver
+    PASS (77s, 1 files, completed)
+
+>>> muse15-low :: 04-pipeline
+    PASS (47s, 2 files, completed)
+
+>>> muse15-low :: 05-glob
+    FAIL (184s, 1 files, completed, failed hidden tests)
+
+>>> muse15-low :: 06-money-refactor
+    FAIL (128s, 6 files, completed, failed hidden tests)
+
+>>> muse15-low :: 07-ledger-bugs
+    PASS (81s, 4 files, completed)
+
+>>> muse15-low :: 08-notes-export
+    PASS (147s, 5 files, completed)
+
+muse15-low: 6/8 tasks passed
+  PASS  01-duration  39s  1 files  completed
+  PASS  02-chunk-bug  42s  1 files  completed
+  PASS  03-semver  77s  1 files  completed
+  PASS  04-pipeline  47s  2 files  completed
+  FAIL  05-glob  184s  1 files  completed  (hidden tests failed)
+  FAIL  06-money-refactor  128s  6 files  completed  (hidden tests failed)
+  PASS  07-ledger-bugs  81s  4 files  completed
+  PASS  08-notes-export  147s  5 files  completed
+Report: evals/results/muse15-low-hard-eval.json

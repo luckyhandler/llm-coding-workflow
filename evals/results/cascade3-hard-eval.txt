@@ -1,0 +1,35 @@
+
+>>> cascade3 :: 01-duration
+    PASS (28s, 1 files, stopped: it kept repeating the same tool calls)
+
+>>> cascade3 :: 02-chunk-bug
+    PASS (14s, 1 files, stopped: it kept repeating the same tool calls)
+
+>>> cascade3 :: 03-semver
+    PASS (253s, 1 files, completed)
+
+>>> cascade3 :: 04-pipeline
+    FAIL (17s, 0 files, stopped: it kept repeating the same tool calls)
+
+>>> cascade3 :: 05-glob
+    PASS (592s, 1 files, stopped: it kept repeating the same tool calls)
+
+>>> cascade3 :: 06-money-refactor
+    FAIL (551s, 6 files, stopped: it kept repeating the same tool calls, failed hidden tests)
+
+>>> cascade3 :: 07-ledger-bugs
+    PASS (199s, 4 files, completed)
+
+>>> cascade3 :: 08-notes-export
+    FAIL (50s, 0 files, stopped: it kept repeating the same tool calls)
+
+cascade3: 5/8 tasks passed
+  PASS  01-duration  28s  1 files  stopped: it kept repeating the same tool calls
+  PASS  02-chunk-bug  14s  1 files  stopped: it kept repeating the same tool calls
+  PASS  03-semver  253s  1 files  completed
+  FAIL  04-pipeline  17s  0 files  stopped: it kept repeating the same tool calls
+  PASS  05-glob  592s  1 files  stopped: it kept repeating the same tool calls
+  FAIL  06-money-refactor  551s  6 files  stopped: it kept repeating the same tool calls  (hidden tests failed)
+  PASS  07-ledger-bugs  199s  4 files  completed
+  FAIL  08-notes-export  50s  0 files  stopped: it kept repeating the same tool calls  (hidden tests failed)
+Report: evals/results/cascade3-hard-eval.json
