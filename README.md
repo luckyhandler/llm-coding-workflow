@@ -70,4 +70,5 @@ The model server starts on the first delegation. After changing `.env`, run `./s
 | Delegation flow and design decisions | [`FLOW_SUMMARY.md`](FLOW_SUMMARY.md) |
 | Running a whole plan unattended | [`docs/overnight.md`](docs/overnight.md) |
 | Hardware tiers, llama.cpp vs MLX, speed measurements | [`docs/local-inference.md`](docs/local-inference.md) |
-| How local models are evaluated, and results | [`evals/README.md`](evals/README.md) |
+| How local models are evaluated | [`evals/README.md`](evals/README.md) |
+| Model scores and the current recommendation | [`evals/RESULTS.md`](evals/RESULTS.md) |
