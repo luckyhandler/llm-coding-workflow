@@ -10,7 +10,7 @@ Validate skill changes with `scripts/validate-agent-skills.sh`. Test installatio
 
 ## Local runtime and overnight runs
 
-The local worker model is served by llama.cpp (`LOCAL_BACKEND=llama`) or MLX (`LOCAL_BACKEND=mlx`). Both are OpenAI-compatible and the harness above them stays the same. Only one backend can be loaded at a time on a 64GB machine. Memory bandwidth limits decode, so the fastest configuration here is a sparse MoE model with llama.cpp's `draft-mtp` speculative decoding.
+The local worker model is served by llama.cpp (`LOCAL_BACKEND=llama`) or MLX (`LOCAL_BACKEND=mlx`). Both are OpenAI-compatible and the harness above them stays the same. Only one backend can be loaded at a time on a 64GB machine. Memory bandwidth limits decode, so the recommended model on 64GB machines is a sparse MoE (Flint 1.1) on llama.cpp.
 
 - Benchmark any OpenAI-compatible server: `scripts/benchmark-local-models.sh --url <base-url>`.
 - Compare worker models on real tasks: `node mcp-server/eval.js --base-url <base-url> --label <name>`. Test files are restored and the check re-run before a pass counts.

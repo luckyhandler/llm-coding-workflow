@@ -3,7 +3,7 @@
  * local-gemma-mcp: exposes a local llama.cpp model as an MCP implementation worker.
  *
  * (The "gemma" name is historical — the server works with any GGUF model that
- * llama-server can load, e.g. Qwen3.8 or Gemma 4.)
+ * llama-server can load, e.g. Flint 1.1 or Gemma 4.)
  *
  * Tools:
  * - delegate_task: runs a local coding agent (OpenCode) in a git repository and
@@ -472,7 +472,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           reasoning_effort: {
             type: "string",
             enum: ["low", "medium", "high"],
-            description: `Reasoning depth when thinking is on (models that support it, e.g. Qwen3.8). Default ${DEFAULT_REASONING_EFFORT}.`,
+            description: `Reasoning depth when thinking is on (models that support it, e.g. Qwen4). Default ${DEFAULT_REASONING_EFFORT}.`,
           },
           max_tokens: {
             type: "number",

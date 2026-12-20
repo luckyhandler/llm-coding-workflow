@@ -11,7 +11,7 @@ metadata:
 
 # Local model implementation
 
-This workflow requires an MCP server named `local-gemma` exposing `delegate_task` (and optionally `local_model_status`). It runs a local model (Qwen3.8-27B via llama.cpp) as a coding agent inside the repository. The goal is to save the primary agent's tokens. The local agent reads, edits, and tests, and the primary agent receives only a short summary.
+This workflow requires an MCP server named `local-gemma` exposing `delegate_task` (and optionally `local_model_status`). It runs a local model (Flint 1.1 on 64GB Macs, via llama.cpp) as a coding agent inside the repository. The goal is to save the primary agent's tokens. The local agent reads, edits, and tests, and the primary agent receives only a short summary.
 
 Keep architecture, planning, scope decisions, review, and user communication with the primary agent. Delegate well-scoped implementation work whose result a command can verify.
 

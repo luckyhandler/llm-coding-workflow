@@ -141,14 +141,13 @@ elif [ "${RAM_GB}" -lt 56 ]; then
   REC_CACHE_TYPE_K="q8_0"
   REC_CACHE_TYPE_V="q8_0"
 else
-  # 64GB+ Tier: Recursive Flint (40B-total / 2.5B-active MoE, official Q4_1
-  # GGUF for Metal). Needs llama.cpp >= 0.8.0. Same 4/4 eval pass rate as
-  # Qwen3.8-27B Q6 at ~4x the wall-clock speed on an M5 Max (decode 122 vs 46
-  # tok/s); the vendor ships no MTP head, so no speculative decoding.
+  # 64GB+ Tier: Recursive Flint 1.1 (40B-total / 2.5B-active MoE, unsloth
+  # UD-Q4_K_XL). Best score of the models in evals/RESULTS.md. Tested with
+  # llama.cpp 1.2.0, without speculative decoding.
   TIER="Workstation / Max Memory (>= 64GB Unified RAM)"
-  REC_MODEL_NAME="flint-int4-q4_1"
-  REC_MODEL_FILE="flint-int4-q4_1.gguf"
-  REC_MODEL_KEY="flint-int4-q4_1"
+  REC_MODEL_NAME="flint-v1.1-UD-Q4_K_XL"
+  REC_MODEL_FILE="flint-v1.1-UD-Q4_K_XL.gguf"
+  REC_MODEL_KEY="flint-v1.1-q4_k_xl"
   REC_SPEC_TYPE=""
   # The delegate_task agent accumulates tool output and benefits from 128K of
   # headroom. The vendor recommends an unquantized (f16) KV cache; 4096/1024

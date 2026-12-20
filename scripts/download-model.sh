@@ -13,13 +13,9 @@ declare -A MODEL_URLS=(
   ["gemma-4-12b-qat-q4_0"]="https://huggingface.co/google/gemma-4-12b-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf"
   ["gemma-27b-q4_k_m"]="https://huggingface.co/bartowski/gemma-2-27b-it-GGUF/resolve/main/gemma-2-27b-it-Q4_K_M.gguf"
   ["gemma-27b-q8_0"]="https://huggingface.co/bartowski/gemma-2-27b-it-GGUF/resolve/main/gemma-2-27b-it-Q8_0.gguf"
-  ["qwen3.8-27b-q4_k_xl"]="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_XL.gguf"
-  ["qwen3.8-27b-q5_k_xl"]="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q5_K_XL.gguf"
-  ["qwen3.8-27b-q6_k_xl"]="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q6_K_XL.gguf"
-  ["qwen3.8-27b-mtp"]="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/MTP/mtp-Qwen3.8-27B-Q4_0.gguf"
-  ["qwen3.6-35b-a3b-q4_k_xl"]="https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/resolve/main/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf"
-  ["qwen3.6-35b-a3b-q5_k_xl"]="https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/resolve/main/Qwen3.6-35B-A3B-UD-Q5_K_XL.gguf"
-  ["flint-int4-q4_1"]="https://huggingface.co/RecursiveSI/flint-int4-gguf/resolve/main/flint-int4-q4_1.gguf"
+  ["flint-v1.1-q4_k_xl"]="https://huggingface.co/unsloth/flint-v1.1-GGUF/resolve/main/flint-v1.1-UD-Q4_K_XL.gguf"
+  ["muse-glimmer-1.5-q4_k"]="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/resolve/main/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+  ["muse-glimmer-1.5-dflash"]="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/resolve/main/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
 )
 
 declare -A MODEL_FILENAMES=(
@@ -28,13 +24,9 @@ declare -A MODEL_FILENAMES=(
   ["gemma-4-12b-qat-q4_0"]="gemma-4-12b-it-qat-q4_0.gguf"
   ["gemma-27b-q4_k_m"]="gemma-2-27b-it-Q4_K_M.gguf"
   ["gemma-27b-q8_0"]="gemma-2-27b-it-Q8_0.gguf"
-  ["qwen3.8-27b-q4_k_xl"]="Qwen3.8-27B-UD-Q4_K_XL.gguf"
-  ["qwen3.8-27b-q5_k_xl"]="Qwen3.8-27B-UD-Q5_K_XL.gguf"
-  ["qwen3.8-27b-q6_k_xl"]="Qwen3.8-27B-UD-Q6_K_XL.gguf"
-  ["qwen3.8-27b-mtp"]="mtp-Qwen3.8-27B-Q4_0.gguf"
-  ["qwen3.6-35b-a3b-q4_k_xl"]="Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf"
-  ["qwen3.6-35b-a3b-q5_k_xl"]="Qwen3.6-35B-A3B-UD-Q5_K_XL.gguf"
-  ["flint-int4-q4_1"]="flint-int4-q4_1.gguf"
+  ["flint-v1.1-q4_k_xl"]="flint-v1.1-UD-Q4_K_XL.gguf"
+  ["muse-glimmer-1.5-q4_k"]="Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+  ["muse-glimmer-1.5-dflash"]="dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
 )
 
 MODEL_KEY="${1:-}"
