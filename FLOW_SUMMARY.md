@@ -1,6 +1,6 @@
 # Delegation flow and design
 
-This setup saves a frontier agent's tokens. Claude Code or Codex plans and reviews, and a local coding agent (OpenCode driving Qwen3.8-27B on llama.cpp) does the implementation inside the repository. Both CLIs use it through one MCP server.
+This setup saves a frontier agent's tokens. Claude Code or Codex plans and reviews, and a local coding agent (OpenCode driving Flint 1.1 on llama.cpp) does the implementation inside the repository. Both CLIs use it through one MCP server.
 
 ## Architecture
 
@@ -14,8 +14,8 @@ This setup saves a frontier agent's tokens. Claude Code or Codex plans and revie
                                                 │ auto-starts                      │ OpenAI-compatible
                                                 ▼                                  ▼
                                      ┌─────────────────────────────────────────────────────────┐
-                                     │  llama-server + Metal: Qwen3.8-27B UD-Q6_K_XL,          │
-                                     │  ngram-mod + MTP speculative decoding, 128K context     │
+                                     │  llama-server + Metal: Flint 1.1 UD-Q4_K_XL,            │
+                                     │  128K context                                           │
                                      └─────────────────────────────────────────────────────────┘
 ```
 
@@ -24,7 +24,7 @@ This setup saves a frontier agent's tokens. Claude Code or Codex plans and revie
 | Piece | What | Where |
 |---|---|---|
 | **llama.cpp** | Inference engine with Metal GPU offload | `brew install llama.cpp`; flags in `scripts/ensure-llama-server.sh` |
-| **Qwen3.8-27B GGUF** | Local model (25 GB, embedded MTP head) | `models/Qwen3.8-27B-UD-Q6_K_XL.gguf` (`scripts/download-model.sh qwen3.8-27b-q6_k_xl`) |
+| **Flint 1.1 GGUF** | Local model (25 GB, sparse MoE) | `models/flint-v1.1-UD-Q4_K_XL.gguf` (`scripts/download-model.sh flint-v1.1-q4_k_xl`) |
 | **OpenCode** | Agent harness for the local model | `brew install opencode`; isolated config in `agent-worker/opencode.json` |
 | **local-gemma-mcp** | MCP server: `delegate_task`, `implement_with_local_model`, `local_model_status` | `mcp-server/`; Claude Code `~/.claude.json`, Codex `~/.codex/config.toml` |
 

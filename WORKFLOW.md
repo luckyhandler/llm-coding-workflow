@@ -8,7 +8,7 @@ Claude Code / Opus / Codex / Hermes
   → architecture
   → review / critique
         ↓  (explicit /offload command → delegate_task)
-Local coding agent — OpenCode + Qwen3.8-27B on llama.cpp (via local-gemma MCP)
+Local coding agent — OpenCode + Flint 1.1 on llama.cpp (via local-gemma MCP)
   → navigates with LSP / grep, edits, runs the check
   → returns a short summary (not code) to save the primary agent's tokens
 ```

@@ -1,0 +1,7 @@
+model: muse15-low
+test       runs prompt_tok compl_tok  wall_s prefill_tok/s decode_tok/s
+prefill       2      19373         1       -           362            -
+decode        2          0       256    12.4             -         20.6
+
+prefill = prompt-processing throughput (dominates first-token latency in agent loops)
+decode  = token-generation throughput (dominates total wall clock)

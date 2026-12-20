@@ -22,7 +22,7 @@ On a new laptop, run the hardware profiler first:
 - Entry (≤8GB unified RAM): Gemma 2B / 4B Q4_K_M (16K context, 4 threads)
 - Mid-range (16GB to 24GB unified RAM): Gemma 4 12B Q4_0 / 9B Q4_K_M (32K context)
 - High performance (32GB to 48GB unified RAM): Gemma 4 12B Q4_0 (64K context, 8 Performance cores)
-- Workstation (≥64GB unified RAM): Flint Q4_1 (128K context, unquantized KV cache). It needs llama.cpp >= 0.8.0 and reaches ~122 tok/s decode and ~3025 tok/s prefill on an M5 Max. Qwen3.8-27B UD-Q6_K_XL with `ngram-mod,draft-mtp` speculative decoding is the tested alternative (~41 tok/s decode, ~360 tok/s prefill).
+- Workstation (≥64GB unified RAM): Flint 1.1 UD-Q4_K_XL (128K context, unquantized KV cache), ~98 tok/s decode and ~2550 tok/s prefill on an M5 Max. Tested with llama.cpp 1.2.0; if an older version can't load it, run `brew upgrade llama.cpp`.
 
 The profiler keeps a model that is already set in `.env` and present on disk, so these recommendations apply to fresh setups.
 
@@ -131,11 +131,11 @@ Bandwidth limits the dense model's decode because all ~25 GB of weights are read
 | Qwen3.8-27B Q6_K (dense, 25.3 GB) | 360 tok/s | 41.4 tok/s | 4/4 pass, 82s |
 | Qwen3.6-35B-A3B UD-Q4_K_XL (MoE, 22.9 GB) | **1218 tok/s** | **106 tok/s** | 4/4 pass, 57s |
 
-The MoE reads far fewer weights per token, so its decode limit is much higher even without speculation. That gain is bigger and more reliable than any runtime swap. The profiler now recommends another sparse MoE, Flint, for the ≥64 GB tier. Its numbers are in [`evals/README.md`](../evals/README.md).
+The MoE reads far fewer weights per token, so its decode limit is much higher even without speculation. That gain is bigger and more reliable than any runtime swap. The profiler recommends another sparse MoE, Flint 1.1, for the ≥64 GB tier. It had the best score of the five models tested in December 2026.
 
 Two caveats:
 
-- The table shows a speed advantage only. Both models passed all four eval tasks, so it says nothing about which one is more capable. Tasks `05` to `08`, which have hidden tests, were added to find that out. On 2026-11-18 Flint and Qwen3.8-27B both scored 7/8 on the full suite. Both failed `05-glob`: Flint's code failed hidden tests on escapes and nested braces, and Qwen ran out its 20-minute budget. Both passed the other three hard tasks, Flint in about half the total time (899s vs 1891s). Tasks 06 to 08 were then made harder and rerun. Flint passed all three. Qwen passed 07 and 08 but ran out its budget on 06. The final score was Flint 7/8, Qwen 6/8. Details are in [`evals/README.md`](../evals/README.md).
+- The table shows a speed advantage only. Both models passed all four eval tasks, so it says nothing about which one is more capable. Tasks `05` to `08` were added to find that out, and the scores are in [`evals/RESULTS.md`](../evals/RESULTS.md).
 - `Qwen3-Coder-Next` does not fit. It is ~50 GB even at Q4, leaving no room for usable context on 64 GB.
 
 ## How to reproduce

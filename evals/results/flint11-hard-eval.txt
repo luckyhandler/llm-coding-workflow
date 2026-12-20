@@ -1,0 +1,35 @@
+
+>>> flint11 :: 01-duration
+    PASS (34s, 1 files, completed)
+
+>>> flint11 :: 02-chunk-bug
+    PASS (12s, 1 files, completed)
+
+>>> flint11 :: 03-semver
+    PASS (31s, 1 files, completed)
+
+>>> flint11 :: 04-pipeline
+    PASS (17s, 2 files, completed)
+
+>>> flint11 :: 05-glob
+    PASS (747s, 1 files, completed)
+
+>>> flint11 :: 06-money-refactor
+    FAIL (394s, 6 files, completed, failed hidden tests)
+
+>>> flint11 :: 07-ledger-bugs
+    PASS (67s, 4 files, completed)
+
+>>> flint11 :: 08-notes-export
+    PASS (122s, 5 files, completed)
+
+flint11: 7/8 tasks passed
+  PASS  01-duration  34s  1 files  completed
+  PASS  02-chunk-bug  12s  1 files  completed
+  PASS  03-semver  31s  1 files  completed
+  PASS  04-pipeline  17s  2 files  completed
+  PASS  05-glob  747s  1 files  completed
+  FAIL  06-money-refactor  394s  6 files  completed  (hidden tests failed)
+  PASS  07-ledger-bugs  67s  4 files  completed
+  PASS  08-notes-export  122s  5 files  completed
+Report: evals/results/flint11-hard-eval.json

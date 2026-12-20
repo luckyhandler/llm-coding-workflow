@@ -1,0 +1,35 @@
+
+>>> qwen4 :: 01-duration
+    PASS (93s, 1 files, completed)
+
+>>> qwen4 :: 02-chunk-bug
+    PASS (9s, 1 files, completed)
+
+>>> qwen4 :: 03-semver
+    PASS (84s, 1 files, completed)
+
+>>> qwen4 :: 04-pipeline
+    PASS (12s, 2 files, completed)
+
+>>> qwen4 :: 05-glob
+    FAIL (360s, 1 files, completed, failed hidden tests)
+
+>>> qwen4 :: 06-money-refactor
+    FAIL (137s, 6 files, completed, failed hidden tests)
+
+>>> qwen4 :: 07-ledger-bugs
+    PASS (117s, 4 files, completed)
+
+>>> qwen4 :: 08-notes-export
+    PASS (246s, 6 files, completed)
+
+qwen4: 6/8 tasks passed
+  PASS  01-duration  93s  1 files  completed
+  PASS  02-chunk-bug  9s  1 files  completed
+  PASS  03-semver  84s  1 files  completed
+  PASS  04-pipeline  12s  2 files  completed
+  FAIL  05-glob  360s  1 files  completed  (hidden tests failed)
+  FAIL  06-money-refactor  137s  6 files  completed  (hidden tests failed)
+  PASS  07-ledger-bugs  117s  4 files  completed
+  PASS  08-notes-export  246s  6 files  completed
+Report: evals/results/qwen4-hard-eval.json

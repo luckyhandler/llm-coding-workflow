@@ -1,6 +1,6 @@
 # local-gemma-mcp
 
-MCP server that offloads coding work to a local llama.cpp model (Qwen3.8-27B, Gemma 4, or any GGUF model configured in `../.env`). It works with any MCP-compatible client, such as Claude Code or Codex CLI.
+MCP server that offloads coding work to a local llama.cpp model (Flint 1.1, Gemma 4, or any GGUF model configured in `../.env`). It works with any MCP-compatible client, such as Claude Code or Codex CLI.
 
 It exists to save the calling agent's tokens. `delegate_task` runs a local coding agent inside your repository and returns a few hundred tokens of summary instead of code.
 
@@ -83,7 +83,7 @@ All variables are read from `../.env` (see `../.env.example`). The `LOCAL_GEMMA_
 
 | Var | Default | Purpose |
 |---|---|---|
-| `LOCAL_GEMMA_MODEL_NAME` | model file name | Selects the sampling preset (`qwen*`, `gemma*`) |
+| `LOCAL_GEMMA_MODEL_NAME` | model file name | Selects the sampling preset (`flint*`, `qwen*`, `gemma*`) |
 | `LOCAL_GEMMA_MODEL_PATH` | `models/gemma-4-12b-it-qat-q4_0.gguf` | Path to GGUF model |
 | `LOCAL_GEMMA_DRAFT_MODEL_PATH` | none | Draft model / MTP head for speculative decoding |
 | `LOCAL_GEMMA_SPEC_TYPE` | none | llama-server `--spec-type` (e.g. `draft-mtp`, `ngram-mod`) |
@@ -101,4 +101,5 @@ All variables are read from `../.env` (see `../.env.example`). The `LOCAL_GEMMA_
 ## Notes
 
 - Keep thinking off when you delegate from a spec. The calling agent already did the reasoning, and thinking multiplies the generated tokens several times over. With `delegate_task` the agent can iterate on a failing check instead, which usually beats thinking harder up front. For hard algorithmic units thinking can succeed where iteration loops (measured: 34/34 tests after 34 minutes, versus 27/34 at the step limit without thinking), so pair it with a larger `max_minutes`.
+- Flint 1.1 always reasons before it answers, even with `thinking: false`. Leave room for that in `max_tokens`, or the answer can come back empty.
 - Delegations take minutes, not seconds. Scope tasks so that `check` can verify them.
